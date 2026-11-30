@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shopfinder</title>
+<style>
+:root{--bg:#f2f4f1;--panel:#fff;--ink:#16211b;--mut:#66726b;--line:#dde3de;--go:#1b8a4b;--go-ink:#fff;--warn:#a85b00;--warn-bg:#fff1dc;--soft:#e8efe9}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111613;--panel:#192019;--ink:#e6ece8;--mut:#93a097;--line:#28322b;--go:#38c274;--go-ink:#06140c;--warn:#f0b35c;--warn-bg:#2b2111;--soft:#212b24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 3px}
+input[type=text],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media (max-width:640px){.grid,.grid2{grid-template-columns:1fr}}
+button,.wa{padding:9px 16px;border:0;border-radius:6px;background:var(--go);color:var(--go-ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button:disabled,.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.banner{padding:10px 12px;border-radius:6px;background:var(--warn-bg);color:var(--warn);margin-bottom:16px;display:none}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:6px;color:var(--mut)}
+.bar label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+li.lead{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+li.lead:first-child{border-top:0}
+li.contacted{opacity:.5}
+.name{font-weight:650}
+.meta{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:1px}
+.nosite{background:var(--warn-bg);color:var(--warn)}
+.hassite{background:var(--soft);color:var(--mut)}
+.actions{display:flex;gap:8px;align-items:center}
+.status{color:var(--mut);min-height:22px}
+.err{color:var(--warn)}
+.empty{color:var(--mut);padding:18px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>shopfinder</h1>
+  <p class="sub">Encontre empresas locais e abra o WhatsApp com a mensagem pronta.</p>
+
+  <div class="banner" id="banner"></div>
+
+  <form class="panel" id="form">
+    <h2>Buscar empresas</h2>
+    <div class="grid">
+      <div><label for="keyword">Palavra-chave</label>
+        <input type="text" id="keyword" list="kw" placeholder="barbearia" required>
+        <datalist id="kw"><option>barbearia</option><option>restaurante</option><option>salão de beleza</option><option>academia</option><option>clínica odontológica</option><option>pet shop</option><option>oficina mecânica</option><option>loja de roupas</option></datalist></div>
+      <div><label for="region">Região</label><input type="text" id="region" placeholder="Maringá, PR" required></div>
+      <button type="submit" id="go">Buscar</button>
+    </div>
+  </form>
+
+  <section class="panel">
+    <h2>Sua mensagem</h2>
+    <div class="grid2">
+      <div><label for="me">Seu nome</label><input type="text" id="me" placeholder="Seu nome"></div>
+      <div><label for="service">O que você oferece</label><input type="text" id="service" placeholder="criação de sites"></div>
+    </div>
+    <label for="template">Modelo — use {nome}, {categoria}, {meu_nome}, {servico}</label>
+    <textarea id="template"></textarea>
+  </section>
+
+  <section class="panel">
+    <div class="bar">
+      <strong id="count">Resultados</strong>
+      <label><input type="checkbox" id="fNoSite"> Só sem site</label>
+      <label><input type="checkbox" id="fMobile"> Só celular</label>
+      <label><input type="checkbox" id="fHide"> Ocultar contatados</label>
+    </div>
+    <div class="status" id="status"></div>
+    <ul id="list"></ul>
+    <p><button class="ghost" id="more" hidden>Carregar mais</button></p>
+  </section>
+</main>
+<script type="module" src="js/client/app.js"></script>
+</body>
+</html>
