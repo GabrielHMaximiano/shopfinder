@@ -4,3 +4,4 @@ public/js
 .env
 *.log
 .DS_Store
+data

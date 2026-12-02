@@ -1,13 +1,13 @@
-import type { Lead, SearchResponse } from "./types.js";
+import type { PlaceLead, PlacesResult } from "./types.js";
 
 const SUFFIXES = ["Central", "do Zé", "Premium", "Bairro Alto", "Express", "Dona Maria", "Style", "Nova Era"];
 
 /** Dados FICTÍCIOS para testar a interface sem gastar a API. */
-export function mockSearch(keyword: string, region: string, pageToken?: string): SearchResponse {
+export function mockSearch(keyword: string, region: string, pageToken?: string): PlacesResult {
   const page = pageToken ? Number(pageToken.replace("mock-", "")) : 1;
   const label = keyword.charAt(0).toUpperCase() + keyword.slice(1);
 
-  const leads: Lead[] = SUFFIXES.map((suffix, i) => {
+  const leads: PlaceLead[] = SUFFIXES.map((suffix, i) => {
     const n = (page - 1) * SUFFIXES.length + i + 1;
     const hasWebsite = n % 3 === 0;
     const mobile = n % 4 !== 0;

@@ -4,14 +4,18 @@ Ferramenta de prospecção local para quem vende serviços a pequenos negócios 
 Busque empresas por região e segmento no Google Maps, filtre as que **não têm site** e abra o
 WhatsApp com uma mensagem pronta e personalizada para cada uma.
 
-> **Status:** V1 em desenvolvimento.
+> **Status:** V2 (v0.2.0) em desenvolvimento.
 
-## O que a V1 faz
+## O que faz
 - Busca empresas por palavra-chave + região (Google Places API, via backend).
 - Mostra nome, endereço, telefone, nota, site e link do Maps.
-- Filtros: só sem site, só celular, ocultar já contatados.
+- Filtros: só sem site, só celular, por status e por texto (nome ou anotação).
 - Mensagem editável com variáveis `{nome}`, `{categoria}`, `{meu_nome}`, `{servico}`.
 - Botão que abre `wa.me` com a mensagem pronta e marca a empresa como contatada.
+- **V2:** todas as empresas buscadas são salvas em um banco SQLite local (aba **Meus leads**).
+- **V2:** status por lead (novo, contatado, respondeu, reunião marcada, fechado, sem interesse), data do último contato e anotações.
+- **V2:** em *Meus leads*, a lista vem ordenada por oportunidade (sem site primeiro, depois mais avaliações).
+- Uma nova busca atualiza os dados do Maps, mas **nunca apaga** status e anotações.
 - Proteção de custo: cache de buscas, limite diário e pedido só dos campos necessários.
 
 ## Como rodar
@@ -35,6 +39,10 @@ Sem chave do Google, use `MOCK_MODE=true` no `.env` para testar a interface com 
 Os preços e cotas gratuitas mudam: confira a [página oficial de preços](https://developers.google.com/maps/billing-and-pricing/pricing).
 Telefone e site estão em faixas mais caras da API; ajuste `DAILY_REQUEST_LIMIT` para controlar o gasto.
 
+## Onde ficam os dados
+O banco é o arquivo `data/shopfinder.db` (fora do Git). Para fazer backup, copie esse arquivo.
+No modo demonstração é usado outro arquivo (`shopfinder.mock.db`), para não misturar dados fictícios com leads reais.
+
 ## Scripts
 | Comando | O que faz |
 |---|---|
@@ -46,8 +54,9 @@ Telefone e site estão em faixas mais caras da API; ajuste `DAILY_REQUEST_LIMIT`
 ## Estrutura
 ```
 src/
-  server.ts     rotas /api/search e /api/status
+  server.ts     rotas /api/search, /api/leads e /api/status
   places.ts     cliente do Google Places (Text Search)
+  db.ts         banco SQLite: leads, status e anotações
   mock.ts       dados fictícios para testes
   phone.ts      normaliza telefone e detecta celular
   cache.ts      cache em memória
@@ -61,8 +70,8 @@ public/index.html
 - Use os dados dentro dos termos de uso do Google Maps Platform.
 - Siga a LGPD ao abordar empresas: seja claro, ofereça uma forma de não receber novas mensagens.
 
-## Ideias para a V2
-- Salvar leads em banco (SQLite) com status e anotações.
+## Próximos passos
 - Exportar para CSV.
 - Buscar por bairro para cobrir cidades grandes.
 - Vários modelos de mensagem por segmento.
+- Lembretes de follow-up por data.

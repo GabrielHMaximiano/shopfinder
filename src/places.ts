@@ -1,7 +1,7 @@
 import { config } from "./config.js";
 import { mockSearch } from "./mock.js";
 import { parsePhone } from "./phone.js";
-import type { Lead, SearchResponse } from "./types.js";
+import type { PlaceLead, PlacesResult } from "./types.js";
 import { consume } from "./usage.js";
 
 const ENDPOINT = "https://places.googleapis.com/v1/places:searchText";
@@ -43,7 +43,7 @@ interface GoogleResponse {
   nextPageToken?: string;
 }
 
-function toLead(p: GooglePlace): Lead {
+function toLead(p: GooglePlace): PlaceLead {
   const phone = parsePhone(p.internationalPhoneNumber);
   return {
     id: p.id,
@@ -60,7 +60,7 @@ function toLead(p: GooglePlace): Lead {
   };
 }
 
-export async function searchPlaces(keyword: string, region: string, pageToken?: string): Promise<SearchResponse> {
+export async function searchPlaces(keyword: string, region: string, pageToken?: string): Promise<PlacesResult> {
   if (config.mockMode) return mockSearch(keyword, region, pageToken);
 
   if (!config.apiKey) {

@@ -40,6 +40,15 @@ li.contacted{opacity:.5}
 .status{color:var(--mut);min-height:22px}
 .err{color:var(--warn)}
 .empty{color:var(--mut);padding:18px 0}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--go);color:var(--go-ink);border-color:var(--go)}
+select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;max-width:100%}
+.bar input[type=text]{width:200px}
+details{grid-column:1 / -1}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+details textarea{margin-top:6px;min-height:64px}
+.dot{color:var(--go)}
 </style>
 </head>
 <body>
@@ -48,6 +57,11 @@ li.contacted{opacity:.5}
   <p class="sub">Encontre empresas locais e abra o WhatsApp com a mensagem pronta.</p>
 
   <div class="banner" id="banner"></div>
+
+  <div class="tabs">
+    <button type="button" id="tabSearch" aria-pressed="true">Buscar</button>
+    <button type="button" id="tabSaved" aria-pressed="false">Meus leads</button>
+  </div>
 
   <form class="panel" id="form">
     <h2>Buscar empresas</h2>
@@ -75,7 +89,8 @@ li.contacted{opacity:.5}
       <strong id="count">Resultados</strong>
       <label><input type="checkbox" id="fNoSite"> Só sem site</label>
       <label><input type="checkbox" id="fMobile"> Só celular</label>
-      <label><input type="checkbox" id="fHide"> Ocultar contatados</label>
+      <select id="fStatus" aria-label="Filtrar por status"><option value="all">Todos os status</option></select>
+      <input type="text" id="fText" placeholder="Filtrar por nome ou nota" hidden>
     </div>
     <div class="status" id="status"></div>
     <ul id="list"></ul>

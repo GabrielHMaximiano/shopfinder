@@ -1,4 +1,17 @@
-export interface Lead {
+export const STATUSES = ["novo", "contatado", "respondeu", "reuniao", "fechado", "sem_interesse"] as const;
+export type LeadStatus = (typeof STATUSES)[number];
+
+export const STATUS_LABELS: Record<LeadStatus, string> = {
+  novo: "Novo",
+  contatado: "Contatado",
+  respondeu: "Respondeu",
+  reuniao: "Reunião marcada",
+  fechado: "Fechado",
+  sem_interesse: "Sem interesse",
+};
+
+/** Dados que vêm do Google Maps. */
+export interface PlaceLead {
   id: string;
   name: string;
   address: string;
@@ -12,6 +25,21 @@ export interface Lead {
   rating: number | null;
   reviews: number;
   mapsUrl: string | null;
+}
+
+/** Lead salvo no banco: dados do Maps + seu acompanhamento. */
+export interface Lead extends PlaceLead {
+  status: LeadStatus;
+  notes: string;
+  lastContactAt: string | null;
+  keyword: string;
+  region: string;
+}
+
+export interface PlacesResult {
+  leads: PlaceLead[];
+  nextPageToken: string | null;
+  mock: boolean;
 }
 
 export interface SearchResponse {
